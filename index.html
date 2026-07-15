@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tema 1 · La Constitución Española de 1978</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f1e7;
+    --paper-edge:#efe7d6;
+    --ink:#241f1a;
+    --ink-soft:#5b5249;
+    --ink-faint:#8b8175;
+    --oxblood:#7a1f2b;
+    --oxblood-deep:#5c1822;
+    --gold:#9a7b2e;
+    --green:#3f6b4c;
+    --green-bg:#e7efe6;
+    --red:#9a3526;
+    --red-bg:#f3e3df;
+    --line:#d8cdb8;
+    --shadow:rgba(60,40,20,.14);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:radial-gradient(120% 80% at 50% -10%, #fbf7ee 0%, var(--paper) 55%, var(--paper-edge) 100%);
+    color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.55;
+    min-height:100vh;padding:clamp(16px,4vw,44px) clamp(14px,4vw,24px);
+    display:flex;justify-content:center;
+  }
+  .wrap{width:100%;max-width:700px}
+
+  .masthead{margin-bottom:24px}
+  .eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--oxblood);font-weight:600;margin:0 0 10px}
+  .masthead h1{font-family:'Spectral';font-weight:700;font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+  .masthead p{margin:0;color:var(--ink-soft);font-size:.95rem;max-width:48ch}
+  .rule{height:2px;background:linear-gradient(90deg,var(--oxblood) 0 64px,var(--line) 64px);margin:18px 0 0;border:0}
+
+  .card{
+    background:#fffdf8;border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 18px 40px -24px var(--shadow);
+    padding:clamp(20px,4.5vw,34px);position:relative;overflow:hidden;
+  }
+  .card::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(var(--oxblood),var(--oxblood-deep))}
+
+  /* ===== HOME ===== */
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:14px 12px;text-align:center}
+  .stat .n{font-family:'Spectral';font-weight:700;font-size:1.75rem;line-height:1;color:var(--oxblood)}
+  .stat .n small{font-size:.5em;color:var(--ink-faint)}
+  .stat .l{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;margin-top:6px}
+
+  .sec-title{font-family:'Spectral';font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 12px;font-weight:600}
+
+  .advice{border-left:3px solid var(--gold);background:#fbf6ea;border-radius:0 10px 10px 0;padding:14px 16px;margin-bottom:24px;font-size:.92rem;color:var(--ink-soft)}
+  .advice b{color:var(--ink)}
+  .advice ul{margin:8px 0 0;padding-left:18px}
+  .advice li{margin:4px 0}
+  .advice .tag{display:inline-block;background:var(--red-bg);color:var(--red);border-radius:5px;padding:1px 7px;font-size:.8rem;font-weight:600}
+
+  .blocks{margin-bottom:26px}
+  .blk{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+  .blk:last-child{border-bottom:0}
+  .blk .name{font-size:.9rem;font-weight:500}
+  .blk .pct{font-family:'Spectral';font-weight:700;font-size:.95rem;min-width:44px;text-align:right}
+  .blk .track{grid-column:1/-1;height:5px;background:var(--paper-edge);border-radius:99px;overflow:hidden}
+  .blk .track i{display:block;height:100%;border-radius:99px;transition:width .5s ease}
+  .blk.good .pct{color:var(--green)} .blk.good .track i{background:var(--green)}
+  .blk.mid .pct{color:var(--gold)}  .blk.mid .track i{background:var(--gold)}
+  .blk.bad .pct{color:var(--red)}   .blk.bad .track i{background:var(--red)}
+  .blk.none .pct{color:var(--ink-faint);font-size:.8rem;font-weight:500} .blk.none .track i{background:var(--line)}
+
+  .modes{display:grid;gap:10px;margin-bottom:8px}
+  .mode{
+    display:flex;align-items:center;gap:14px;text-align:left;width:100%;
+    background:var(--paper);border:1.5px solid var(--line);border-radius:11px;
+    padding:15px 16px;font:inherit;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,transform .05s;
+  }
+  .mode:hover:not(:disabled){border-color:var(--oxblood);background:#fbf6ec}
+  .mode:active:not(:disabled){transform:translateY(1px)}
+  .mode:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .mode:disabled{opacity:.45;cursor:not-allowed}
+  .mode .ico{flex:none;width:34px;height:34px;border-radius:9px;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;font-size:1.05rem}
+  .mode .body{flex:1}
+  .mode .t{font-weight:600;font-size:.95rem}
+  .mode .d{font-size:.82rem;color:var(--ink-faint);margin-top:1px}
+
+  .history{margin-top:22px}
+  .spark{display:flex;align-items:flex-end;gap:5px;height:52px;padding:0 2px;border-bottom:1px solid var(--line)}
+  .spark i{flex:1;max-width:22px;background:var(--oxblood);border-radius:3px 3px 0 0;opacity:.85;min-height:3px}
+  .spark i.low{background:var(--red)} .spark i.mid{background:var(--gold)} .spark i.high{background:var(--green)}
+  .spark-lbl{display:flex;justify-content:space-between;font-size:.72rem;color:var(--ink-faint);margin-top:6px}
+
+  .reset-row{margin-top:20px;text-align:center}
+  .link{background:none;border:0;color:var(--ink-faint);font:inherit;font-size:.8rem;text-decoration:underline;cursor:pointer;padding:4px}
+  .link:hover{color:var(--red)}
+
+  /* ===== QUIZ ===== */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+  .topbar-left{display:flex;align-items:center;gap:10px}
+  .back{background:none;border:0;font:inherit;color:var(--ink-faint);cursor:pointer;font-size:.85rem;padding:4px 6px;border-radius:6px}
+  .back:hover{color:var(--oxblood);background:var(--paper)}
+  .progress-label{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+  .meta{display:flex;gap:12px;align-items:center;font-size:.82rem;font-weight:600;color:var(--oxblood)}
+  .timer{font-family:'Spectral';font-variant-numeric:tabular-nums}
+  .timer.warn{color:var(--red)}
+  .bar{height:6px;background:var(--paper-edge);border-radius:99px;overflow:hidden;margin-bottom:24px}
+  .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--oxblood),var(--gold));transition:width .4s ease}
+  @media (prefers-reduced-motion:reduce){.bar > i,.blk .track i{transition:none}}
+
+  .q-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 6px}
+  .q-art{font-family:'Spectral';font-style:italic;color:var(--gold);font-size:.95rem;margin:0}
+  .flag{background:none;border:0;cursor:pointer;font-size:1rem;opacity:.4;padding:2px 4px;border-radius:5px;line-height:1}
+  .flag:hover{opacity:.8}
+  .flag.on{opacity:1}
+  .q-text{font-family:'Spectral';font-weight:600;font-size:clamp(1.15rem,3.4vw,1.4rem);line-height:1.32;margin:0 0 22px}
+
+  .options{display:flex;flex-direction:column;gap:11px;margin:0;padding:0;list-style:none}
+  .opt{display:flex;gap:13px;align-items:flex-start;width:100%;text-align:left;background:var(--paper);
+    border:1.5px solid var(--line);border-radius:11px;padding:14px 16px;font:inherit;color:var(--ink);
+    cursor:pointer;transition:border-color .15s,background .15s,transform .05s}
+  .opt:hover:not(:disabled){border-color:var(--oxblood);background:#fbf6ec}
+  .opt:active:not(:disabled){transform:translateY(1px)}
+  .opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .opt:disabled{cursor:default}
+  .opt .key{flex:none;width:26px;height:26px;border-radius:7px;background:#fff;border:1.5px solid var(--line);
+    font-family:'Spectral';font-weight:700;font-size:.9rem;color:var(--oxblood);display:grid;place-items:center;margin-top:1px}
+  .opt .txt{flex:1}
+  .opt.correct{border-color:var(--green);background:var(--green-bg)}
+  .opt.correct .key{background:var(--green);color:#fff;border-color:var(--green)}
+  .opt.wrong{border-color:var(--red);background:var(--red-bg)}
+  .opt.wrong .key{background:var(--red);color:#fff;border-color:var(--red)}
+  .opt.dim{opacity:.55}
+
+  .explain{margin-top:18px;border-left:3px solid var(--gold);background:#fbf6ea;border-radius:0 10px 10px 0;
+    padding:13px 16px;font-size:.92rem;color:var(--ink-soft);display:none}
+  .explain.show{display:block;animation:rise .35s ease}
+  .explain b{color:var(--ink)}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.explain.show{animation:none}}
+
+  .foot{display:flex;justify-content:flex-end;margin-top:22px}
+  .btn{font:inherit;font-weight:600;border:0;border-radius:10px;cursor:pointer;padding:12px 24px;
+    background:var(--oxblood);color:#fff;transition:background .15s,transform .05s}
+  .btn:hover{background:var(--oxblood-deep)}
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .btn.ghost{background:transparent;color:var(--oxblood);border:1.5px solid var(--oxblood)}
+  .btn.ghost:hover{background:#fbf0ec}
+  .btn[disabled]{opacity:.4;cursor:not-allowed}
+
+  /* ===== RESULT ===== */
+  .result{text-align:center}
+  .result .mark{font-family:'Spectral';font-weight:700;font-size:clamp(3rem,12vw,4.4rem);line-height:1;color:var(--oxblood)}
+  .result .mark small{font-size:.34em;color:var(--ink-soft);font-weight:600}
+  .result .verdict{font-family:'Spectral';font-size:1.3rem;margin:10px 0 4px;font-weight:600}
+  .result .sub{color:var(--ink-soft);margin:0 0 8px;font-size:.92rem}
+  .delta{font-size:.85rem;font-weight:600;margin:0 0 22px}
+  .delta.up{color:var(--green)} .delta.down{color:var(--red)} .delta.flat{color:var(--ink-faint)}
+  .review{text-align:left;margin:8px 0 24px;border-top:1px solid var(--line)}
+  .review h3{font-family:'Spectral';font-size:.95rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin:20px 0 10px}
+  .rev-item{padding:12px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+  .rev-item .rq{font-family:'Spectral';font-weight:600;margin:0 0 5px}
+  .rev-item .ra{margin:2px 0;color:var(--ink-soft)}
+  .rev-item .ra .good{color:var(--green);font-weight:600}
+  .rev-item .ra .bad{color:var(--red);font-weight:600;text-decoration:line-through}
+  .result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+  footer.note{text-align:center;color:var(--ink-faint);font-size:.78rem;margin-top:22px}
+  .empty{color:var(--ink-faint);font-size:.88rem;font-style:italic;padding:6px 0}
+  @media(max-width:420px){.hero-stats{grid-template-columns:1fr 1fr}.hero-stats .stat:last-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow">Auxiliar · Administración General · C. de Madrid</p>
+    <h1>La Constitución Española de 1978</h1>
+    <p>Tema 1 — Características, principios constitucionales y valores superiores, derechos y deberes fundamentales, su garantía y suspensión.</p>
+    <hr class="rule">
+  </header>
+  <main class="card" id="app" aria-live="polite"></main>
+  <footer class="note" id="foot"></footer>
+</div>
+
+<script>
+/* ============ BANCO DE PREGUNTAS ============ */
+const BLOCKS = {
+  hist:  "Elaboración y fechas",
+  estr:  "Estructura y caracteres",
+  princ: "Principios y valores (arts. 1, 2, 9)",
+  tit:   "Localización por Títulos",
+  der:   "Derechos y deberes",
+  gar:   "Garantía y suspensión"
+};
+
+const QUESTIONS = [
+  {b:"hist", art:"Aprobación del texto",
+   q:"¿En qué fecha aprobaron ambas Cámaras (Congreso y Senado) el texto de la Constitución?",
+   options:["6 de diciembre de 1978","31 de octubre de 1978","27 de diciembre de 1978","29 de diciembre de 1978"],correct:1,
+   explain:"El <b>31 de octubre de 1978</b> ambas Cámaras, por separado, aprobaron el texto. No confundir con el referéndum (6 dic) ni con la publicación en el BOE (29 dic)."},
+  {b:"hist", art:"Ratificación popular",
+   q:"¿Cuándo se aprobó la Constitución en referéndum por el pueblo español?",
+   options:["31 de octubre de 1978","15 de junio de 1977","6 de diciembre de 1978","27 de diciembre de 1978"],correct:2,
+   explain:"El <b>6 de diciembre de 1978</b> se ratificó en referéndum. El Rey la sancionó y promulgó el 27 de diciembre."},
+  {b:"hist", art:"Publicación y vigor",
+   q:"¿Cuándo se publicó en el BOE y entró en vigor la Constitución?",
+   options:["27 de diciembre de 1978","29 de diciembre de 1978","1 de enero de 1979","6 de diciembre de 1978"],correct:1,
+   explain:"Se publicó en el BOE el <b>29 de diciembre de 1978</b>, entrando en vigor ese mismo día, según su Disposición Final."},
+  {b:"hist", art:"Ley para la Reforma Política",
+   q:"¿Qué norma abrió la vía a la instauración de un sistema político pluralista antes de la Constitución?",
+   options:["La Ley 1/1977, de 4 de enero, para la Reforma Política","La Ley Orgánica 2/1979, de 3 de octubre","La Ley Orgánica 6/2002, de Partidos Políticos","La Ley Orgánica 5/2005, de la Defensa Nacional"],correct:0,
+   explain:"La <b>Ley 1/1977, de 4 de enero, para la Reforma Política</b>, aprobada por referéndum, modificó las Leyes Fundamentales y abrió la vía al pluralismo político."},
+  {b:"hist", art:"Cortes constituyentes",
+   q:"¿En qué fecha se celebraron las elecciones generales cuyas Cortes elaboraron la Constitución?",
+   options:["4 de enero de 1977","15 de junio de 1977","31 de octubre de 1978","6 de diciembre de 1977"],correct:1,
+   explain:"El <b>15 de junio de 1977</b>, sin que se planteara formalmente su carácter de constituyentes; las Cortes elegidas asumieron esa misión."},
+
+  {b:"estr", art:"Extensión",
+   q:"¿Cuántos artículos tiene la Constitución Española?",
+   options:["146 artículos","89 artículos","169 artículos","139 artículos"],correct:2,
+   explain:"<b>169 artículos</b>, una de las más extensas de la UE (la francesa tiene 89, la alemana 146, la italiana 139)."},
+  {b:"estr", art:"Estructura en Títulos",
+   q:"¿En cuántos Títulos se estructura el articulado de la Constitución?",
+   options:["Diez Títulos numerados","Un Título Preliminar y diez Títulos más","Un Título Preliminar y nueve Títulos más","Once Títulos más un Preámbulo"],correct:1,
+   explain:"Un <b>Título Preliminar</b> y otros <b>diez Títulos</b> (del I al X)."},
+  {b:"estr", art:"Disposiciones",
+   q:"¿Qué conjunto de disposiciones cierra la Constitución?",
+   options:["4 adicionales, 9 transitorias, 1 derogatoria y 1 final","9 adicionales, 4 transitorias, 1 derogatoria y 1 final","4 adicionales, 9 transitorias y 2 finales","3 adicionales, 9 transitorias, 1 derogatoria y 1 final"],correct:0,
+   explain:"<b>Cuatro</b> Adicionales, <b>nueve</b> Transitorias, <b>una</b> Derogatoria y <b>una</b> Final."},
+  {b:"estr", art:"Caracteres de la CE",
+   q:"¿Cuál de estas NO es una característica de la Constitución?",
+   options:["Está codificada en un solo texto","Es rígida","Es flexible, fácilmente modificable por ley ordinaria","Es extensa"],correct:2,
+   explain:"La CE es <b>rígida</b>: no puede modificarse por procedimientos legislativos ordinarios (Título X). Por tanto, «flexible» es falso."},
+  {b:"estr", art:"Configuración del Estado",
+   q:"Según sus caracteres, la Constitución configura el Estado como:",
+   options:["Federal","Unitario regionalizado y no federal","Confederal","Unitario centralizado"],correct:1,
+   explain:"La CE configura el Estado como <b>unitario regionalizado y no federal</b>."},
+  {b:"estr", art:"Preámbulo",
+   q:"¿Qué valor jurídico tiene el Preámbulo de la Constitución?",
+   options:["Es un texto sin fuerza jurídica de obligar, pero con gran valor declaratorio-político","Tiene el mismo valor normativo que el articulado","Solo obliga a los poderes públicos","Tiene rango de ley orgánica"],correct:0,
+   explain:"El Preámbulo es un <b>texto sin fuerza jurídica de obligar</b>, aunque con gran valor declaratorio-político y decisivo para interpretar el texto."},
+  {b:"estr", art:"Intérprete supremo",
+   q:"¿Quién es el intérprete supremo de la Constitución, según el art. 1 de su Ley reguladora (LO 2/1979)?",
+   options:["El Tribunal Supremo","Las Cortes Generales","El Tribunal Constitucional","El Consejo de Estado"],correct:2,
+   explain:"El <b>Tribunal Constitucional</b>, según el art. 1 de la Ley Orgánica 2/1979, de 3 de octubre."},
+
+  {b:"princ", art:"Artículo 1.1",
+   q:"¿Cuáles son los valores superiores del ordenamiento jurídico?",
+   options:["Libertad, igualdad, fraternidad y justicia","Libertad, justicia, igualdad y pluralismo político","Justicia, seguridad, igualdad y solidaridad","Libertad, dignidad, justicia y pluralismo"],correct:1,
+   explain:"El art. 1.1 proclama como valores superiores la <b>libertad, la justicia, la igualdad y el pluralismo político</b>."},
+  {b:"princ", art:"Artículo 1.3",
+   q:"¿Cuál es la forma política del Estado español?",
+   options:["La Monarquía constitucional","La Monarquía parlamentaria","La República parlamentaria","El Estado federal"],correct:1,
+   explain:"El art. 1.3 establece la <b>Monarquía parlamentaria</b>. Ojo al distractor «constitucional»."},
+  {b:"princ", art:"Artículo 1.2 — Soberanía",
+   q:"¿Dónde reside la soberanía nacional, de la que emanan los poderes del Estado?",
+   options:["En el Rey","En las Cortes Generales","En el pueblo español","En el Gobierno"],correct:2,
+   explain:"La soberanía nacional reside en el <b>pueblo español</b> (art. 1.2). El Gobierno es un distractor clásico."},
+  {b:"princ", art:"Artículo 2",
+   q:"¿En qué se fundamenta la Constitución según su artículo 2?",
+   options:["En la indisoluble unidad de la Nación española","En la soberanía de las Comunidades Autónomas","En la separación de poderes","En el imperio de la ley"],correct:0,
+   explain:"El art. 2 se fundamenta en la <b>indisoluble unidad de la Nación española</b>, y reconoce el derecho a la autonomía de nacionalidades y regiones y la solidaridad entre ellas."},
+  {b:"princ", art:"Artículo 9.3 — Principios",
+   q:"¿Cuál de estos principios garantiza expresamente el artículo 9.3?",
+   options:["El principio de subsidiariedad","La jerarquía normativa","El principio de mérito y capacidad","La descentralización administrativa"],correct:1,
+   explain:"El art. 9.3 garantiza legalidad, <b>jerarquía normativa</b>, publicidad de las normas, irretroactividad de las disposiciones sancionadoras no favorables, seguridad jurídica, responsabilidad e interdicción de la arbitrariedad."},
+  {b:"princ", art:"Valores en el texto",
+   q:"El valor justicia se concreta constitucionalmente en los Títulos:",
+   options:["I y II","VI (Poder Judicial) y IX (Tribunal Constitucional)","VII y VIII","IV y V"],correct:1,
+   explain:"El valor <b>justicia</b> se concreta en el <b>Título VI</b> (Poder Judicial) y el <b>Título IX</b> (Tribunal Constitucional)."},
+  {b:"princ", art:"Artículo 3 — Lengua",
+   q:"Respecto al castellano, la Constitución establece que todos los españoles:",
+   options:["Tienen el derecho de conocerlo y el deber de usarlo","Tienen el deber de conocerlo y el derecho de usarlo","Solo tienen el derecho de usarlo","Tienen el deber de conocerlo y de usarlo"],correct:1,
+   explain:"El art. 3: el castellano es la lengua española oficial del Estado; todos los españoles tienen el <b>deber de conocerla</b> y el <b>derecho a usarla</b>. Es una permuta clásica de examen."},
+  {b:"princ", art:"Artículos 4 y 5",
+   q:"¿Qué artículo establece la villa de Madrid como capital del Estado?",
+   options:["El artículo 3","El artículo 4","El artículo 5","El artículo 6"],correct:2,
+   explain:"El <b>art. 5</b>. El art. 4 regula la bandera y el art. 6 los partidos políticos."},
+  {b:"princ", art:"Artículo 8 — Fuerzas Armadas",
+   q:"¿Cuál es la misión de las Fuerzas Armadas según el art. 8?",
+   options:["Garantizar la soberanía e independencia de España, defender su integridad territorial y el ordenamiento constitucional","Mantener el orden público y la seguridad ciudadana","Proteger el libre ejercicio de los derechos y libertades","Dirigir la política de defensa del Estado"],correct:0,
+   explain:"El art. 8: garantizar la <b>soberanía e independencia</b> de España, defender su <b>integridad territorial</b> y el <b>ordenamiento constitucional</b>."},
+
+  {b:"tit", art:"Localización por Títulos",
+   q:"¿Qué Título de la Constitución regula el Poder Judicial?",
+   options:["El Título V","El Título VI","El Título VIII","El Título IX"],correct:1,
+   explain:"El <b>Título VI</b> trata «del Poder Judicial» y de su órgano de gobierno, el Consejo General del Poder Judicial."},
+  {b:"tit", art:"Localización por Títulos",
+   q:"¿Qué Título regula la Organización Territorial del Estado?",
+   options:["El Título VII","El Título VIII","El Título IX","El Título X"],correct:1,
+   explain:"El <b>Título VIII</b> (principios generales, Administración Local y Comunidades Autónomas)."},
+  {b:"tit", art:"Localización por Títulos",
+   q:"¿Qué Título se dedica al Tribunal Constitucional, y cuál a la reforma constitucional?",
+   options:["Título VIII (TC) y Título IX (reforma)","Título IX (TC) y Título X (reforma)","Título X (TC) y Título IX (reforma)","Título VII (TC) y Título VIII (reforma)"],correct:1,
+   explain:"El <b>Título IX</b> regula el Tribunal Constitucional y el <b>Título X</b> la reforma constitucional."},
+  {b:"tit", art:"Localización por Títulos",
+   q:"¿Qué Título trata «de las relaciones entre el Gobierno y las Cortes Generales», incluyendo los estados de alarma, excepción y sitio?",
+   options:["El Título III","El Título IV","El Título V","El Título VI"],correct:2,
+   explain:"El <b>Título V</b>: responsabilidad política del Gobierno, mociones, interpelaciones y preguntas, y los estados de alarma, excepción y sitio."},
+  {b:"tit", art:"Localización por Títulos",
+   q:"El Título VII de la Constitución trata:",
+   options:["Del Gobierno y de la Administración","De las Cortes Generales","De la Economía y Hacienda","De la Corona"],correct:2,
+   explain:"El <b>Título VII</b> trata «de la Economía y Hacienda», el llamado Derecho Constitucional Socioeconómico. (II: Corona; III: Cortes; IV: Gobierno y Administración.)"},
+  {b:"tit", art:"Capítulos del Título I",
+   q:"¿En qué Capítulo del Título I se regulan los principios rectores de la política social y económica?",
+   options:["Capítulo II","Capítulo III","Capítulo IV","Capítulo V"],correct:1,
+   explain:"El <b>Capítulo III</b> del Título I (arts. 39 a 52), donde se recogen los llamados «derechos sociales»."},
+  {b:"tit", art:"Capítulos del Título I",
+   q:"¿En qué Capítulo del Título I se regula la figura del Defensor del Pueblo?",
+   options:["Capítulo III","Capítulo IV","Capítulo V","Capítulo II, Sección 2.ª"],correct:1,
+   explain:"El <b>Capítulo IV</b>, «De las garantías de las libertades y derechos fundamentales» (arts. 53 y 54)."},
+  {b:"tit", art:"Secciones del Capítulo II",
+   q:"¿Qué artículos comprende la Sección 1.ª «De los derechos fundamentales y de las libertades públicas»?",
+   options:["Arts. 14 a 29","Arts. 15 a 29","Arts. 30 a 38","Arts. 39 a 52"],correct:1,
+   explain:"La Sección 1.ª abarca los <b>arts. 15 a 29</b>. La Sección 2.ª («derechos y deberes de los ciudadanos») los arts. 30 a 38. El art. 14 (igualdad) queda justo antes."},
+
+  {b:"der", art:"Capítulo I del Título I",
+   q:"¿A qué edad fija la Constitución la mayoría de edad de los españoles (art. 12)?",
+   options:["A los 16 años","A los 18 años","A los 21 años","A los 14 años"],correct:1,
+   explain:"El <b>art. 12</b> fija la mayoría de edad a los <b>18 años</b>. Está en el Capítulo I del Título I."},
+  {b:"der", art:"Artículo 10",
+   q:"Según el art. 10.1, ¿qué constituye el fundamento del orden político y de la paz social?",
+   options:["La libertad, la justicia, la igualdad y el pluralismo político","La dignidad de la persona, los derechos inviolables que le son inherentes, el libre desarrollo de la personalidad, el respeto a la ley y a los derechos de los demás","La soberanía nacional y la unidad de la Nación","El imperio de la ley y la división de poderes"],correct:1,
+   explain:"El art. 10.1: la <b>dignidad de la persona</b>, los derechos inviolables inherentes, el <b>libre desarrollo de la personalidad</b>, el respeto a la ley y a los derechos de los demás. No confundir con los valores superiores del art. 1.1."},
+  {b:"der", art:"Artículo 10.2",
+   q:"Las normas sobre derechos fundamentales se interpretarán de conformidad con:",
+   options:["La Declaración Universal de Derechos Humanos y los Tratados ratificados por España","La jurisprudencia del Tribunal Supremo","Las leyes orgánicas que los desarrollen","El Convenio Europeo exclusivamente"],correct:0,
+   explain:"El art. 10.2 remite a la <b>Declaración Universal de Derechos Humanos</b> y a los Tratados y Acuerdos internacionales ratificados por España."},
+  {b:"der", art:"Artículo 14 — Igualdad",
+   q:"El principio de igualdad ante la ley se recoge en:",
+   options:["El artículo 9.2 únicamente","El artículo 14","El artículo 15","El artículo 10"],correct:1,
+   explain:"El <b>art. 14</b>: los españoles son iguales ante la ley, sin discriminación por nacimiento, raza, sexo, religión, opinión o cualquier otra condición personal o social."},
+  {b:"der", art:"Artículo 15",
+   q:"Sobre la pena de muerte, el art. 15 establece que:",
+   options:["Queda abolida sin excepción alguna","Queda abolida, salvo lo que dispongan las leyes penales militares para tiempos de guerra","Se mantiene para delitos de terrorismo","Corresponde a la ley orgánica regularla"],correct:1,
+   explain:"El art. 15 la abole <b>salvo lo que dispongan las leyes penales militares para tiempos de guerra</b>. Esa salvedad es el matiz que suelen preguntar."},
+  {b:"der", art:"Artículo 16",
+   q:"¿Qué artículo consagra la aconfesionalidad del Estado (libertad ideológica, religiosa y de culto)?",
+   options:["El artículo 14","El artículo 15","El artículo 16","El artículo 18"],correct:2,
+   explain:"El <b>art. 16</b> reconoce la libertad ideológica, religiosa y de culto, y consagra la aconfesionalidad del Estado. Nadie puede ser obligado a declarar sobre su ideología, religión o creencias."},
+  {b:"der", art:"Artículo 17 — Detención",
+   q:"¿Cuál es el plazo máximo de la detención preventiva?",
+   options:["24 horas","48 horas","72 horas","96 horas"],correct:2,
+   explain:"Máximo <b>72 horas</b>: el detenido debe ser puesto en libertad o a disposición de la autoridad judicial (art. 17.2). No podrá durar más del tiempo estrictamente necesario."},
+  {b:"der", art:"Artículo 17 — Habeas corpus",
+   q:"El procedimiento de «habeas corpus» sirve para:",
+   options:["Producir la inmediata puesta a disposición judicial de toda persona detenida ilegalmente","Recurrir una sentencia firme ante el Tribunal Constitucional","Impugnar una ley por inconstitucional","Solicitar asistencia jurídica gratuita"],correct:0,
+   explain:"El art. 17.4 prevé el <b>habeas corpus</b> para la inmediata puesta a disposición judicial de toda persona detenida ilegalmente (LO 6/1984, de 24 de mayo)."},
+  {b:"der", art:"Artículo 18 — Domicilio",
+   q:"¿En qué casos puede entrarse o registrarse un domicilio?",
+   options:["Solo con resolución judicial","Con consentimiento del titular, resolución judicial o en caso de flagrante delito","Con autorización del Delegado del Gobierno","Solo con consentimiento del titular"],correct:1,
+   explain:"El art. 18.2: el domicilio es inviolable; cabe entrada o registro con <b>consentimiento del titular</b>, <b>resolución judicial</b> o en caso de <b>flagrante delito</b>."},
+  {b:"der", art:"Artículo 18.4 — Datos",
+   q:"¿Qué norma desarrolla actualmente el límite al uso de la informática del art. 18.4?",
+   options:["La Ley Orgánica 1/1982, de 5 de mayo","La Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales","La Ley Orgánica 15/1999","La Ley Orgánica 4/2015, de protección de la seguridad ciudadana"],correct:1,
+   explain:"La <b>Ley Orgánica 3/2018, de 5 de diciembre</b>, de Protección de Datos Personales y garantía de los derechos digitales."},
+  {b:"der", art:"Artículo 20 — Expresión",
+   q:"Respecto a la libertad de expresión, el art. 20 establece que:",
+   options:["Puede restringirse mediante censura previa en casos tasados por ley","No puede restringirse mediante ningún tipo de censura previa","La censura previa requiere autorización judicial","Solo cabe censura previa en tiempo de guerra"],correct:1,
+   explain:"El art. 20.2: <b>no puede restringirse mediante ningún tipo de censura previa</b>. El secuestro de publicaciones solo cabe por resolución judicial (art. 20.5)."},
+  {b:"der", art:"Artículo 21 — Reunión",
+   q:"El derecho de reunión pacífica y sin armas exige:",
+   options:["Autorización previa de la Autoridad","Comunicación previa a la Autoridad, sin necesidad de autorización","Ni comunicación ni autorización en ningún caso","Autorización judicial previa"],correct:1,
+   explain:"No necesita autorización previa; en reuniones en lugares de tránsito público y manifestaciones se exige <b>comunicación previa</b>, que solo podrá prohibirse por razones fundadas de alteración del orden público con peligro para personas o bienes."},
+  {b:"der", art:"Artículo 22 — Asociación",
+   q:"Según el art. 22, ¿qué asociaciones se declaran ilegales o quedan prohibidas?",
+   options:["Las que persigan fines o utilicen medios tipificados como delito; y se prohíben las secretas y las paramilitares","Solo las que no se inscriban en el Registro","Las que no tengan estructura interna democrática","Las que reciban financiación extranjera"],correct:0,
+   explain:"El art. 22: <b>ilegales</b> las que persigan fines o usen medios tipificados como delito; <b>prohibidas</b> las secretas y las de carácter paramilitar. La inscripción registral es solo a efectos de publicidad."},
+
+  {b:"gar", art:"Artículo 53 — Niveles",
+   q:"¿Qué nivel de protección tienen los derechos de la Sección 1.ª del Capítulo II (arts. 15 a 29)?",
+   options:["El mínimo","El medio","El máximo: ley orgánica, procedimiento preferente y sumario, y recurso de amparo","Solo protección ante los tribunales ordinarios"],correct:2,
+   explain:"Protección <b>máxima</b>: desarrollo por ley orgánica (art. 81), sin delegación legislativa, procedimiento preferente y sumario ante los tribunales ordinarios y recurso de amparo ante el TC. Su modificación se equipara a una reforma total de la Constitución."},
+  {b:"gar", art:"Artículo 53.2 — Amparo",
+   q:"El procedimiento preferente y sumario y el recurso de amparo protegen los derechos:",
+   options:["De todo el Título I","Del art. 14 y la Sección 1.ª del Capítulo II (más la objeción de conciencia del art. 30.2)","Solo del Capítulo III","Solo de la Sección 2.ª del Capítulo II"],correct:1,
+   explain:"El art. 53.2: la tutela alcanza al <b>art. 14</b> y a la <b>Sección 1.ª del Capítulo II</b>. El recurso de amparo <b>sí</b> es aplicable a la objeción de conciencia del art. 30.2."},
+  {b:"gar", art:"Capítulo III — Principios rectores",
+   q:"Los principios rectores de la política social y económica (Cap. III):",
+   options:["Son directamente exigibles ante los tribunales sin más","Informan la legislación positiva, la práctica judicial y la actuación de los poderes públicos","Se protegen por recurso de amparo","Se desarrollan necesariamente por ley orgánica"],correct:1,
+   explain:"Nivel <b>mínimo</b> de protección: su reconocimiento, respeto y protección informan la legislación positiva, la práctica judicial y la actuación de los poderes públicos."},
+  {b:"gar", art:"Artículo 55 — Suspensión",
+   q:"¿En qué artículo se regula la suspensión de los derechos y libertades?",
+   options:["En el artículo 53","En el artículo 54","En el artículo 55","En el artículo 116"],correct:2,
+   explain:"La suspensión se regula en el <b>art. 55</b>: estados de excepción y sitio, y actuación frente a bandas armadas o elementos terroristas."},
+  {b:"gar", art:"Artículo 55.1 — Estados",
+   q:"Los derechos del art. 55.1 podrán ser suspendidos cuando se acuerde la declaración de:",
+   options:["El estado de alarma","El estado de excepción o el de sitio","Cualquiera de los tres estados del art. 116","El estado de alarma o de excepción"],correct:1,
+   explain:"Solo con el <b>estado de excepción o el de sitio</b>. El estado de <b>alarma no</b> permite suspender derechos: es el error más frecuente."},
+  {b:"gar", art:"Artículo 55.2 — Suspensión individual",
+   q:"La suspensión individual del art. 55.2 (bandas armadas o terrorismo) exige:",
+   options:["Ley orgánica, intervención judicial y control parlamentario","Simple acuerdo del Consejo de Ministros","Autorización del Congreso por mayoría absoluta","Declaración previa del estado de sitio"],correct:0,
+   explain:"El art. 55.2: una <b>ley orgánica</b> determinará la forma y los casos, de forma individual, con la necesaria <b>intervención judicial</b> y el adecuado <b>control parlamentario</b>. Su uso injustificado o abusivo genera responsabilidad penal."},
+  {b:"gar", art:"Sección 2.ª — Nivel medio",
+   q:"¿Cuál de estos derechos pertenece a la Sección 2.ª del Capítulo II (nivel medio de protección)?",
+   options:["El derecho de reunión (art. 21)","El derecho a la propiedad privada y a la herencia (art. 33)","La libertad religiosa (art. 16)","El derecho de petición (art. 29)"],correct:1,
+   explain:"El derecho a la <b>propiedad privada y a la herencia (art. 33)</b> está en la Sección 2.ª (arts. 30 a 38). Reunión, libertad religiosa y petición están en la Sección 1.ª."},
+  {b:"gar", art:"Nivel medio — Garantías",
+   q:"Los derechos de la Sección 2.ª del Capítulo II se caracterizan porque:",
+   options:["Se protegen mediante recurso de amparo","Vinculan a todos los poderes públicos y solo cabe regular su ejercicio por ley que respete su contenido esencial","Solo informan la práctica judicial","Se desarrollan por ley orgánica"],correct:1,
+   explain:"Nivel <b>medio</b>: vinculan a todos los poderes públicos, solo cabe regular su ejercicio por <b>ley que respete su contenido esencial</b> (impugnable ante el TC) y se protegen ante los tribunales por procedimiento ordinario. Sin amparo."}
+];
+
+/* ============ ALMACENAMIENTO ============ */
+const KEY = 'ce_tema1_stats_v1';
+let mem = null; // respaldo si localStorage no está disponible
+function loadStats(){
+  try{ const r = localStorage.getItem(KEY); if(r) return JSON.parse(r); }
+  catch(e){ if(mem) return mem; }
+  return {sessions:[], perQ:{}, flags:[]};
+}
+function saveStats(s){
+  mem = s;
+  try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){}
+}
+let S = loadStats();
+
+/* ============ ESTADO ============ */
+const app = document.getElementById('app');
+const foot = document.getElementById('foot');
+let order=[], idx=0, score=0, answered=false, answers=[], mode='full', timer=null, timeLeft=0;
+
+const shuffle = a => { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+/* ============ ANÁLISIS ============ */
+function blockStats(){
+  const out={};
+  for(const k in BLOCKS) out[k]={ok:0,tot:0,name:BLOCKS[k]};
+  QUESTIONS.forEach((q,i)=>{
+    const r=S.perQ[i];
+    if(r){ out[q.b].ok+=r.ok; out[q.b].tot+=r.ok+r.ko; }
+  });
+  for(const k in out){ out[k].pct = out[k].tot? Math.round(out[k].ok/out[k].tot*100) : null; }
+  return out;
+}
+function weakQuestions(){
+  return QUESTIONS.map((q,i)=>({q,i,r:S.perQ[i]}))
+    .filter(x=>x.r && x.r.ko>0)
+    .sort((a,b)=> (b.r.ko/(b.r.ok+b.r.ko)) - (a.r.ko/(a.r.ok+a.r.ko)) || b.r.ko-a.r.ko);
+}
+function neverSeen(){ return QUESTIONS.map((q,i)=>i).filter(i=>!S.perQ[i]); }
+function totals(){
+  let ok=0,tot=0; for(const i in S.perQ){ ok+=S.perQ[i].ok; tot+=S.perQ[i].ok+S.perQ[i].ko; }
+  return {ok,tot,pct: tot?Math.round(ok/tot*100):null};
+}
+function streak(){
+  const days=[...new Set(S.sessions.map(s=>s.d.slice(0,10)))].sort().reverse();
+  if(!days.length) return 0;
+  const today=new Date().toISOString().slice(0,10);
+  const yest=new Date(Date.now()-864e5).toISOString().slice(0,10);
+  if(days[0]!==today && days[0]!==yest) return 0;
+  let n=1, cur=new Date(days[0]);
+  for(let i=1;i<days.length;i++){
+    cur.setDate(cur.getDate()-1);
+    if(days[i]===cur.toISOString().slice(0,10)) n++; else break;
+  }
+  return n;
+}
+
+/* ============ HOME ============ */
+function renderHome(){
+  clearInterval(timer);
+  const t=totals(), bs=blockStats(), weak=weakQuestions(), unseen=neverSeen(), st=streak();
+  const sessions=S.sessions;
+
+  // Consejo
+  let advice;
+  if(!sessions.length){
+    advice = `<b>Empieza por aquí.</b> Haz el test completo una vez y, a partir de tus respuestas, esta pantalla te dirá qué bloques flojean y qué repasar.`;
+  } else {
+    const ranked = Object.values(bs).filter(b=>b.tot>=2).sort((a,b)=>a.pct-b.pct);
+    const bad = ranked.filter(b=>b.pct<70).slice(0,3);
+    const best = ranked.length? ranked[ranked.length-1] : null;
+    let items = bad.length
+      ? `<ul>${bad.map(b=>`<li><span class="tag">${b.pct}%</span> ${esc(b.name)}</li>`).join('')}</ul>`
+      : `<ul><li>Todos los bloques por encima del 70%. Buen nivel general.</li></ul>`;
+    let extra = '';
+    if(weak.length) extra += ` Tienes <b>${weak.length}</b> pregunta${weak.length===1?'':'s'} con fallos acumulados: el modo <b>Repasar fallos</b> va directo a ellas.`;
+    if(unseen.length) extra += ` Aún te quedan <b>${unseen.length}</b> preguntas sin ver.`;
+    if(best && !bad.length) extra += ` Tu bloque más sólido: ${esc(best.name)} (${best.pct}%).`;
+    advice = `<b>${bad.length? 'A reforzar:' : 'Vas bien.'}</b>${items}${extra}`;
+  }
+
+  const blocksHTML = Object.entries(bs).map(([k,b])=>{
+    const cls = b.pct===null?'none' : b.pct>=80?'good' : b.pct>=60?'mid':'bad';
+    return `<div class="blk ${cls}">
+      <span class="name">${esc(b.name)}</span>
+      <span class="pct">${b.pct===null?'sin datos':b.pct+'%'}</span>
+      <span class="track"><i style="width:${b.pct===null?100:b.pct}%"></i></span>
+    </div>`;
+  }).join('');
+
+  const last = sessions.slice(-12);
+  const histHTML = last.length ? `
+    <div class="history">
+      <p class="sec-title">Tus últimos ${last.length} test</p>
+      <div class="spark">
+        ${last.map(s=>{const p=Math.round(s.ok/s.n*100);const c=p>=80?'high':p>=60?'mid':'low';
+          return `<i class="${c}" style="height:${Math.max(6,p)}%" title="${p}% — ${s.d.slice(0,10)}"></i>`}).join('')}
+      </div>
+      <div class="spark-lbl"><span>${last[0].d.slice(0,10)}</span><span>${last[last.length-1].d.slice(0,10)}</span></div>
+    </div>` : '';
+
+  app.innerHTML = `
+    <div class="hero-stats">
+      <div class="stat"><div class="n">${t.pct===null?'—':t.pct+'<small>%</small>'}</div><div class="l">Aciertos</div></div>
+      <div class="stat"><div class="n">${sessions.length}</div><div class="l">Test hechos</div></div>
+      <div class="stat"><div class="n">${st}</div><div class="l">Días seguidos</div></div>
+    </div>
+
+    <p class="sec-title">Recomendación</p>
+    <div class="advice">${advice}</div>
+
+    <p class="sec-title">Dominio por bloque</p>
+    <div class="blocks">${blocksHTML}</div>
+
+    <p class="sec-title">Practicar</p>
+    <div class="modes">
+      <button class="mode" data-mode="full">
+        <span class="ico">📖</span>
+        <span class="body"><span class="t">Test completo</span><span class="d">Las ${QUESTIONS.length} preguntas, en orden aleatorio</span></span>
+      </button>
+      <button class="mode" data-mode="weak" ${weak.length?'':'disabled'}>
+        <span class="ico">🎯</span>
+        <span class="body"><span class="t">Repasar fallos</span><span class="d">${weak.length? `${Math.min(weak.length,15)} preguntas que más se te resisten` : 'Sin fallos registrados todavía'}</span></span>
+      </button>
+      <button class="mode" data-mode="quick">
+        <span class="ico">⚡</span>
+        <span class="body"><span class="t">Repaso rápido</span><span class="d">10 preguntas, prioriza lo flojo y lo no visto</span></span>
+      </button>
+      <button class="mode" data-mode="exam">
+        <span class="ico">⏱️</span>
+        <span class="body"><span class="t">Simulacro cronometrado</span><span class="d">20 preguntas · 12 minutos · corrección al final</span></span>
+      </button>
+      <button class="mode" data-mode="flag" ${S.flags.length?'':'disabled'}>
+        <span class="ico">🔖</span>
+        <span class="body"><span class="t">Marcadas</span><span class="d">${S.flags.length? `${S.flags.length} pregunta${S.flags.length===1?'':'s'} guardada${S.flags.length===1?'':'s'} para repasar` : 'Marca preguntas con 🔖 durante el test'}</span></span>
+      </button>
+    </div>
+
+    ${histHTML}
+
+    <div class="reset-row">
+      <button class="link" id="reset">Borrar todas mis estadísticas</button>
+    </div>
+  `;
+  app.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>start(b.dataset.mode)));
+  document.getElementById('reset').addEventListener('click',()=>{
+    if(confirm('Se borrarán tus estadísticas, el historial y las preguntas marcadas. ¿Continuar?')){
+      S={sessions:[],perQ:{},flags:[]}; saveStats(S); renderHome();
+    }
+  });
+  foot.textContent = t.tot? `${t.ok} de ${t.tot} respuestas correctas acumuladas · ${QUESTIONS.length} preguntas en el banco` : `${QUESTIONS.length} preguntas · generado a partir de tu temario`;
+}
+
+/* ============ ARRANQUE DE TEST ============ */
+function start(m){
+  mode=m; idx=0; score=0; answered=false; answers=[];
+  const weak = weakQuestions().map(x=>x.i);
+  const unseen = neverSeen();
+
+  if(m==='weak')       order = shuffle(weak).slice(0,15);
+  else if(m==='flag')  order = shuffle([...S.flags]);
+  else if(m==='quick') order = shuffle([...new Set([...weak, ...unseen, ...shuffle([...Array(QUESTIONS.length).keys()])])].slice(0,10));
+  else if(m==='exam'){ order = shuffle([...Array(QUESTIONS.length).keys()]).slice(0,20); timeLeft=12*60; startTimer(); }
+  else                 order = shuffle([...Array(QUESTIONS.length).keys()]);
+
+  if(!order.length){ renderHome(); return; }
+  renderQuestion();
+}
+
+function startTimer(){
+  clearInterval(timer);
+  timer=setInterval(()=>{
+    timeLeft--;
+    const el=document.getElementById('timer');
+    if(el){ el.textContent=fmt(timeLeft); el.classList.toggle('warn', timeLeft<=60); }
+    if(timeLeft<=0){ clearInterval(timer); finish(true); }
+  },1000);
+}
+const fmt = s => `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+
+/* ============ PREGUNTA ============ */
+function renderQuestion(){
+  answered=false;
+  const qi=order[idx], q=QUESTIONS[qi];
+  const pct=Math.round(idx/order.length*100);
+  const flagged=S.flags.includes(qi);
+  app.innerHTML = `
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="back" id="back">← Inicio</button>
+        <span class="progress-label">${idx+1} / ${order.length}</span>
+      </div>
+      <div class="meta">
+        ${mode==='exam' ? `<span class="timer" id="timer">${fmt(timeLeft)}</span>` : `<span>${score} acierto${score===1?'':'s'}</span>`}
+      </div>
+    </div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="q-head">
+      <p class="q-art">${esc(q.art)}</p>
+      <button class="flag ${flagged?'on':''}" id="flag" title="Marcar para repasar">🔖</button>
+    </div>
+    <h2 class="q-text">${esc(q.q)}</h2>
+    <ul class="options">
+      ${q.options.map((o,i)=>`<li><button class="opt" data-i="${i}"><span class="key">${String.fromCharCode(65+i)}</span><span class="txt">${esc(o)}</span></button></li>`).join('')}
+    </ul>
+    <div class="explain" id="explain"></div>
+    <div class="foot"><button class="btn" id="next" disabled>${idx+1===order.length?'Ver resultado':'Siguiente'}</button></div>
+  `;
+  app.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',choose));
+  document.getElementById('next').addEventListener('click',next);
+  document.getElementById('back').addEventListener('click',()=>{ if(confirm('Salir del test. No se guardará esta sesión.')){clearInterval(timer);renderHome();} });
+  document.getElementById('flag').addEventListener('click',e=>{
+    const on=S.flags.includes(qi);
+    if(on) S.flags=S.flags.filter(x=>x!==qi); else S.flags.push(qi);
+    saveStats(S); e.currentTarget.classList.toggle('on',!on);
+  });
+}
+
+function choose(e){
+  if(answered) return;
+  answered=true;
+  const qi=order[idx], q=QUESTIONS[qi];
+  const chosen=+e.currentTarget.dataset.i, correct=q.correct, ok=chosen===correct;
+  answers.push({qi, chosen, correct, ok});
+  if(ok) score++;
+
+  if(!S.perQ[qi]) S.perQ[qi]={ok:0,ko:0};
+  S.perQ[qi][ok?'ok':'ko']++;
+  saveStats(S);
+
+  if(mode==='exam'){ next(); return; } // en simulacro no se corrige sobre la marcha
+
+  app.querySelectorAll('.opt').forEach(b=>{
+    const i=+b.dataset.i; b.disabled=true;
+    if(i===correct) b.classList.add('correct');
+    else if(i===chosen) b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+  const ex=document.getElementById('explain');
+  ex.innerHTML=(ok?'✓ <b>Correcto.</b> ':'✗ <b>Incorrecto.</b> ')+q.explain;
+  ex.classList.add('show');
+  const nb=document.getElementById('next'); nb.disabled=false; nb.focus();
+}
+
+function next(){
+  if(idx+1<order.length){ idx++; renderQuestion(); window.scrollTo({top:0,behavior:'smooth'}); }
+  else finish(false);
+}
+
+/* ============ RESULTADO ============ */
+function finish(timeout){
+  clearInterval(timer);
+  const n=order.length;
+  const prev = S.sessions.length? Math.round(S.sessions[S.sessions.length-1].ok / S.sessions[S.sessions.length-1].n*100) : null;
+  S.sessions.push({d:new Date().toISOString(), ok:score, n, m:mode});
+  saveStats(S);
+
+  const pct=Math.round(score/n*100);
+  let verdict,sub;
+  if(pct>=90){verdict='Excelente';sub='Dominas el tema. Listo para examen.';}
+  else if(pct>=70){verdict='Aprobado con holgura';sub='Buen nivel. Repasa los fallos y consolida.';}
+  else if(pct>=50){verdict='Vas por buen camino';sub='Justo por encima. Conviene una segunda vuelta al tema.';}
+  else {verdict='A repasar';sub='Vuelve al temario y reintenta.';}
+
+  let deltaHTML='';
+  if(prev!==null){
+    const d=pct-prev;
+    const cls=d>0?'up':d<0?'down':'flat';
+    const txt=d>0?`▲ ${d} puntos respecto al test anterior`:d<0?`▼ ${Math.abs(d)} puntos respecto al test anterior`:`= mismo resultado que el test anterior`;
+    deltaHTML=`<p class="delta ${cls}">${txt}</p>`;
+  }
+
+  const wrong=answers.filter(a=>!a.ok);
+  const reviewHTML = wrong.length ? `
+    <div class="review">
+      <h3>Para repasar (${wrong.length})</h3>
+      ${wrong.map(a=>{const q=QUESTIONS[a.qi];return `
+        <div class="rev-item">
+          <p class="rq">${esc(q.q)}</p>
+          <p class="ra">Tu respuesta: <span class="bad">${esc(q.options[a.chosen])}</span></p>
+          <p class="ra">Correcta: <span class="good">${esc(q.options[a.correct])}</span></p>
+          <p class="ra" style="margin-top:6px">${q.explain}</p>
+        </div>`}).join('')}
+    </div>` : `<div class="review"><h3>Sin fallos</h3><p class="rev-item" style="border:0">Todas correctas. Impecable.</p></div>`;
+
+  app.innerHTML = `
+    <div class="result">
+      ${timeout?'<p class="delta down" style="margin-bottom:10px">⏱️ Se acabó el tiempo</p>':''}
+      <div class="mark">${score}<small> / ${n}</small></div>
+      <p class="verdict">${verdict}</p>
+      <p class="sub">${pct}% de aciertos — ${sub}</p>
+      ${deltaHTML}
+      ${reviewHTML}
+      <div class="result-actions">
+        <button class="btn" id="again">Repetir</button>
+        <button class="btn ghost" id="home">Ir a inicio</button>
+      </div>
+    </div>`;
+  document.getElementById('again').addEventListener('click',()=>{start(mode);window.scrollTo({top:0,behavior:'smooth'})});
+  document.getElementById('home').addEventListener('click',()=>{renderHome();window.scrollTo({top:0,behavior:'smooth'})});
+}
+
+/* ============ TECLADO ============ */
+document.addEventListener('keydown',e=>{
+  if(!app.querySelector('.opt')) return;
+  if(!answered){
+    const map={'A':0,'B':1,'C':2,'D':3,'1':0,'2':1,'3':2,'4':3};
+    const k=e.key.toUpperCase();
+    if(k in map){ const b=app.querySelector(`.opt[data-i="${map[k]}"]`); if(b) b.click(); }
+  } else if(e.key==='Enter'){
+    const nb=document.getElementById('next'); if(nb&&!nb.disabled) nb.click();
+  }
+});
+
+renderHome();
+</script>
+</body>
+</html>
